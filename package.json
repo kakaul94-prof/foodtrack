@@ -1,0 +1,14 @@
+{
+  "name": "foodtrack",
+  "version": "1.0.0",
+  "description": "FoodTrack — calorie, macro & exercise tracker",
+  "scripts": {
+    "start": "http-server . -p 8080 -c-1 --cors -o",
+    "dev": "http-server . -p 8080 -c-1 --cors -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "keywords": ["fitness", "calories", "macros", "tracker"],
+  "license": "MIT"
+}

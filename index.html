@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1c1a" media="(prefers-color-scheme: dark)" />
+  <title>FoodTrack</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+
+<!-- Toast notification -->
+<div class="toast" id="save-toast">
+  <div class="toast-check">
+    <svg width="13" height="10" viewBox="0 0 13 10">
+      <path class="check-path" d="M1.5 5L5 8.5L11.5 1.5"/>
+    </svg>
+  </div>
+  <span class="toast-message">Goals saved and applied</span>
+</div>
+
+<!-- App shell -->
+<div class="app" id="app-root">
+
+  <!-- Tab bar -->
+  <div class="tabs">
+    <button class="tab active" onclick="FT.switchTab('diary', this)">Diary</button>
+    <button class="tab" onclick="FT.switchTab('weight', this)">Weight</button>
+    <button class="tab" onclick="FT.switchTab('progress', this)">Progress</button>
+    <button class="tab" onclick="FT.switchTab('profile', this)">Goals</button>
+  </div>
+
+  <!-- Diary tab -->
+  <div class="screen active" id="tab-diary">
+    <div id="date-nav-area"></div>
+    <div id="calendar-area"></div>
+    <div id="summary-cards" class="metric-row"></div>
+    <div id="meals-container"></div>
+    <div id="exercise-container"></div>
+  </div>
+
+  <!-- Weight tab -->
+  <div class="screen" id="tab-weight">
+    <div id="weight-container"></div>
+  </div>
+
+  <!-- Progress tab -->
+  <div class="screen" id="tab-progress">
+    <div class="chart-wrap">
+      <div class="chart-title">Calories — last 7 days</div>
+      <div class="week-grid" id="week-chart"></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Weight trend (lbs)</div>
+      <div id="weight-trend-chart"></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Macros vs goal</div>
+      <div id="macro-bars"></div>
+    </div>
+  </div>
+
+  <!-- Goals / Profile tab -->
+  <div class="screen" id="tab-profile">
+    <div id="profile-container"></div>
+  </div>
+
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
